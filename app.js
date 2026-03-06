@@ -65,6 +65,8 @@
     const emptyOpt = '<option value="">请选择梦想</option>';
     selectDreamTm.innerHTML = emptyOpt + options;
     selectDreamPath.innerHTML = emptyOpt + options;
+    if (dreams.length === 1) selectDreamTm.value = '0';
+    if (dreams.length === 1) selectDreamPath.value = '0';
 
     if (dreams.length === 0) {
       timemachineEmpty.classList.remove('hidden');
@@ -139,8 +141,16 @@
   }
 
   function showFuture() {
-    const idx = selectDreamTm.value;
-    if (idx === '' || !dreams[idx]) return;
+    let idx = selectDreamTm.value;
+    if (idx === '' || !dreams[idx]) {
+      if (dreams.length === 1) {
+        idx = '0';
+        selectDreamTm.value = '0';
+      } else {
+        selectDreamTm.reportValidity?.();
+        return;
+      }
+    }
     const dream = dreams[idx];
     futureImage.src = getFutureImageUrl(dream.text);
     futureImage.alt = '达成梦想时的画面';
