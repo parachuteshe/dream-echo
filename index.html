@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>梦想 Echo 机器</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="page">
+    <header class="header">
+      <h1 class="title">梦想 Echo 机器</h1>
+      <p class="subtitle">写下梦想 → 乘时光机看见未来的自己 → 看清现状与路径</p>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="dreams" role="tab" aria-selected="true">写下梦想</button>
+      <button type="button" class="tab" data-tab="timemachine" role="tab" aria-selected="false">时光机</button>
+      <button type="button" class="tab" data-tab="path" role="tab" aria-selected="false">现状与路径</button>
+    </nav>
+
+    <main class="main">
+      <!-- 1. 写下梦想 -->
+      <section id="dreams" class="panel active" role="tabpanel">
+        <h2 class="panel-title">我的梦想</h2>
+        <p class="panel-desc">可以写多个梦想，每条都会保存，之后可以选一个乘时光机去看未来。</p>
+        <div class="dream-input-row">
+          <input type="text" id="dream-input" class="dream-input" placeholder="例如：三年内成为独立开发者，月入稳定 5 万" maxlength="120">
+          <button type="button" class="btn btn-primary" id="btn-add-dream">添加梦想</button>
+        </div>
+        <ul class="dream-list" id="dream-list"></ul>
+      </section>
+
+      <!-- 2. 时光机：选梦想 → 看未来 -->
+      <section id="timemachine" class="panel" role="tabpanel" hidden>
+        <h2 class="panel-title">乘时光机去看未来</h2>
+        <p class="panel-desc">选一个梦想，看看达成时的样子：未来画面与收益。</p>
+        <div class="timemachine-choose" id="timemachine-choose">
+          <label for="select-dream-tm">选择梦想：</label>
+          <select id="select-dream-tm" class="select-dream"></select>
+          <button type="button" class="btn btn-primary" id="btn-go-future">前往未来</button>
+        </div>
+        <div class="future-view" id="future-view" hidden>
+          <div class="future-image-wrap">
+            <img id="future-image" class="future-image" src="" alt="达成梦想时的画面">
+            <span class="future-badge">已达成</span>
+          </div>
+          <div class="future-benefits">
+            <h3>未来的你 · 收益与收获</h3>
+            <div id="future-benefits-text" class="future-benefits-text"></div>
+          </div>
+          <button type="button" class="btn btn-ghost" id="btn-back-now">返回现在</button>
+        </div>
+        <div class="timemachine-empty" id="timemachine-empty">
+          <p>还没有梦想哦，先去「写下梦想」添加一条吧。</p>
+        </div>
+      </section>
+
+      <!-- 3. 现状与路径：写现状 → AI 分析投入与任务拆解 -->
+      <section id="path" class="panel" role="tabpanel" hidden>
+        <h2 class="panel-title">现状与达成路径</h2>
+        <p class="panel-desc">选一个梦想，写下你当前的状况；AI 会分析需要投入什么，并拆解成可执行任务。</p>
+        <div class="path-choose" id="path-choose">
+          <label for="select-dream-path">选择梦想：</label>
+          <select id="select-dream-path" class="select-dream"></select>
+        </div>
+        <div class="path-form" id="path-form">
+          <label for="current-situation">你的现状（尽量具体）</label>
+          <textarea id="current-situation" class="current-situation" rows="4" placeholder="例如：目前在一家小公司做前端，会 Vue，没做过独立项目；存款不多，每天能挤 2 小时学习…"></textarea>
+          <button type="button" class="btn btn-primary" id="btn-analyze">AI 分析路径</button>
+        </div>
+        <div class="analysis-result" id="analysis-result" hidden>
+          <div class="result-block">
+            <h3>需要投入的东西</h3>
+            <div id="investments-text" class="result-text"></div>
+          </div>
+          <div class="result-block">
+            <h3>任务拆解</h3>
+            <ol id="tasks-list" class="tasks-list"></ol>
+          </div>
+          <button type="button" class="btn btn-ghost" id="btn-analyze-again">重新分析</button>
+        </div>
+        <div class="path-empty" id="path-empty">
+          <p>请先添加至少一个梦想。</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>梦想 Echo 机器 · 写下梦想，看见未来，拆解当下</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
